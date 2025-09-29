@@ -1,0 +1,85 @@
+@startuml Nike Customer Service System
+
+class App {
+  - messages: Message[]
+  - loading: boolean
+  - recommendedProducts: Product[]
+  - orderStatus: OrderStatus
+  + handleUserMessage(messageText: string): void
+  + checkOrderNumber(messageText: string): void
+  + checkProductRecommendation(messageText: string): void
+}
+
+class ChatInterface {
+  - messages: Message[]
+  - inputMessage: string
+  - isLoading: boolean
+  + handleSendMessage(event: Event): void
+}
+
+class OrderStatusChecker {
+  - analysis: Analysis
+  - loading: boolean
+  + analyzeImage(): void
+  + getStatusClass(): string
+}
+
+class ProductDisplay {
+  - products: Product[]
+}
+
+class ImageAnalyzer {
+  + analyzeOrderImage(imageUrl: string): Analysis
+  + callGPT4oMiniVision(imageUrl: string): VisionAnalysis
+}
+
+class AIService {
+  + processUserMessage(message: string): string
+  + callGPT4oMini(prompt: string): Response
+}
+
+class EmbeddingService {
+  + getEmbedding(text: string): number[]
+  + getProductRecommendations(query: string): Product[]
+}
+
+class IntentClassifier {
+  - intents: Intent[]
+  + classifyIntent(message: string): string
+}
+
+class Product {
+  + id: number
+  + name: string
+  + category: string
+  + gender: string
+  + description: string
+  + price: number
+  + benefits: string[]
+  + imageUrl: string
+}
+
+class OrderStatus {
+  + orderNumber: string
+  + imageUrl: string
+  + status: string
+}
+
+class Analysis {
+  + hasDefects: boolean
+  + recommendation: string
+  + details: string
+  + imagePath: string
+}
+
+App --> ChatInterface
+App --> OrderStatusChecker
+App --> ProductDisplay
+App --> AIService
+App --> EmbeddingService
+
+OrderStatusChecker --> ImageAnalyzer
+AIService --> IntentClassifier
+EmbeddingService --> Product
+
+@enduml

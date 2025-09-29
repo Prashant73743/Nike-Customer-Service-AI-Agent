@@ -1,0 +1,26 @@
+  @startuml Nike Customer Service System
+
+  actor Customer
+  actor "OpenAI API" as API
+
+  rectangle "Nike Customer Service System" {
+    usecase "Check Order Status" as UC1
+    usecase "View Product Recommendations" as UC2
+    usecase "Chat with AI Assistant" as UC3
+    usecase "Analyze Order Image" as UC4
+    usecase "Process Returns/Refunds" as UC5
+    usecase "View Product Details" as UC6
+  }
+
+  Customer --> UC1
+  Customer --> UC2
+  Customer --> UC3
+  Customer --> UC5
+  Customer --> UC6
+
+  UC1 ..> UC4 : <<include>>
+  UC3 --> API : uses
+  UC4 --> API : uses
+  UC2 --> API : uses
+
+  @enduml
